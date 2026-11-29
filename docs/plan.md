@@ -80,18 +80,31 @@ No date in this file is a commitment until then._
 
 ## References
 
+- **Handbook: "CẨM NANG SENIOR ENGINEER — NGHIÊN CỨU 29/11/2026 —
+  PMI · ANTHROPIC · GOOGLE · MICROSOFT · DORA · THOUGHTWORKS"**
+  (research report: *Starting a Software Project from Scratch — Trends
+  & Best Practices 2025–2026*, research date 29 Nov 2026, 263 lines;
+  orchestrator workspace:
+  `research_notes/starting-software-project-trends-2026-20261129-1133/report.md`;
+  web version: artifact slug `bat-dau-du-an-phan-mem`).
+  Rules this plan visibly follows from it: **implementation is no
+  longer the bottleneck — spec + review are** (so the plan spends its
+  phases on shaping, freeze, and verification, not on code volume);
+  **Step 0 Initiation**; **modular-monolith + C4 + ADR + API-first
+  defaults** (gateway firmware: one codebase/deployment, modules per
+  bounded context; C4 in `docs/architecture/c4.md`; decisions as ADRs;
+  contract-first in `docs/api-contract.md`);
+  **Explore→Plan→Code→Commit** (phases P1 discovery → P2 freeze → P3
+  architecture → P4+ build, in that order, with a fresh review at each
+  gate); **spec-freeze approval gates** (three mandatory human
+  approvals #1, #2, #3; §1 phases do not start before the previous
+  Definition of Done).
 - **ai-coworkers `docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`**
   (Mac: `/Users/benjaminhung8405/Code/ai-coworkers/docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`).
-  Rules followed by this plan: **spec-freeze approval gates** — three
-  mandatory human approvals (#1 spec freeze, #2 this plan, #3 release;
-  §1 phases do not start before the previous Definition of Done);
-  **Anthropic Explore→Plan→Code→Commit** — phases run P1 discovery →
-  P2 freeze → P3 architecture → P4+ build, in that order, with a fresh
-  review at each gate; **modular-monolith default** — the gateway
-  firmware is one codebase/deployment, modules per bounded context
-  (scheduler, FSM, RF host, MQTT, telemetry) with cross-module access
-  only via public interfaces; a service is extracted only on measured
-  pressure, via Strangler Fig; **responsible-engineer rule** (SpaceX
+  The handbook's rules as adopted defaults, applied in this plan:
+  spec-freeze approval gates; Anthropic Explore→Plan→Code→Commit;
+  modular-monolith default (extract a service only on measured
+  pressure, via Strangler Fig); **responsible-engineer rule** (SpaceX
   lesson) — whoever merges owns the next verification run (§5 rule 1:
   every task's QA file cites the doc section and the proving test);
   **DORA + adoption metrics** — tracked from M4 (bench end-to-end) and
@@ -100,9 +113,10 @@ No date in this file is a commitment until then._
   farmer for its intended purpose).
 - **ai-coworkers `docs/references/project-initiation-2026.md`** (Mac:
   `/Users/benjaminhung8405/Code/ai-coworkers/docs/references/project-initiation-2026.md`).
-  Evidence base for the rules above (DORA 2025, Anthropic Claude Code
-  Best Practices, GitHub Blog 6 Nov 2026, PMBOK 8th ed., SpaceX
-  responsible-engineer case, 11 May 2021 interview).
+  The reference doc derived from the handbook — evidence base for the
+  rules above (DORA 2025, Anthropic Claude Code Best Practices, GitHub
+  Blog 6 Nov 2026, PMBOK 8th ed., SpaceX responsible-engineer case,
+  11 May 2021 interview).
 - **MitelAI irrigation proposal (1 scanned page, PDF).** Source of the
   charter targets this plan schedules toward (~20% pump-time saving,
   payback < 3 years, Dec 2026 / Jan 2027). (Exact filename held in the

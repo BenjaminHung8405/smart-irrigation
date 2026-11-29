@@ -93,21 +93,32 @@ ADR/SRS requirement must be re-opened, not silently patched.
 
 ## References
 
-- **ai-coworkers `docs/references/project-initiation-2026.md`** (research
-  synthesis, 2026-11-29; Mac:
+- **Handbook: "CẨM NANG SENIOR ENGINEER — NGHIÊN CỨU 29/11/2026 —
+  PMI · ANTHROPIC · GOOGLE · MICROSOFT · DORA · THOUGHTWORKS"**
+  (research report: *Starting a Software Project from Scratch — Trends
+  & Best Practices 2025–2026*, research date 29 Nov 2026, 263 lines;
+  orchestrator workspace:
+  `research_notes/starting-software-project-trends-2026-20261129-1133/report.md`;
+  web version: artifact slug `bat-dau-du-an-phan-mem`).
+  Rules this doc set visibly follows from it: **implementation is no
+  longer the bottleneck — spec + review are** (so this memo does the
+  upstream work first: As-Is vs To-Be, business rules, named sponsor
+  with one decider per decision, outcome targets, top-5 risks, before
+  any design); **Step 0 Initiation** (outcome-first charter, DACI);
+  **modular-monolith + C4 + ADR + API-first defaults** (see
+  `docs/architecture/c4.md`, `docs/decisions/`, `docs/api-contract.md`);
+  **Explore→Plan→Code→Commit** (discovery → freeze → architecture →
+  build, in that order); **spec-freeze approval gates** (this memo feeds
+  Approval #1 via `docs/spec-freeze.md`).
+- **ai-coworkers `docs/references/project-initiation-2026.md`** — the
+  reference doc derived from the handbook (Mac:
   `/Users/benjaminhung8405/Code/ai-coworkers/docs/references/project-initiation-2026.md`).
-  Rule followed: the bottleneck moved upstream (deciding what is worth
-  building, shaping, verifiable spec) and downstream (review, testing,
-  rollback) — so this memo does the upstream work first: As-Is vs To-Be,
-  business rules, named sponsor with one decider per decision, outcome
-  targets (charter success criteria), and top-5 risks, before any design.
   Role sequence followed: Sponsor → BA → Architect.
 - **ai-coworkers `docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`**
   (Mac: `/Users/benjaminhung8405/Code/ai-coworkers/docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`).
-  Rules followed: Step 0 Initiation (outcome-first charter, DACI,
-  kickoff) — this memo is the Step 1 discovery input that Step 0
-  requires; three mandatory human approvals (#1 spec freeze, #2 plan,
-  #3 release) — this memo feeds Approval #1 via `docs/spec-freeze.md`.
+  The handbook's rules as adopted defaults: Step 0 Initiation,
+  outcome-first charter, three mandatory human approvals (#1 spec
+  freeze, #2 plan, #3 release).
 - **MitelAI irrigation proposal (1 scanned page, PDF).** Source of every
   As-Is number in §1 and every To-Be target in §2. (Exact filename held
   in the orchestrator workspace; not repeated here — this repo carries
