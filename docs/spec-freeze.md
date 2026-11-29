@@ -48,7 +48,29 @@ A1–A6 from `docs/discovery/srs.md` §4 (valve relay drive, 4 HP pump
 reusable with unknown starter, sensors optional, budget not a doc input,
 one gateway pending the range test, AGU legacy node type).
 
-## 4. Approval #1
+## 4. Traceability (SRS → spec)
+
+Every FR/NFR in docs/discovery/srs.md is covered by exactly at least one IN item below. If a requirement cannot be found in this table, the spec is incomplete — stop and raise it instead of building.
+
+| IN item | Covers (SRS) |
+|---|---|
+| 1. Gateway firmware, schedules, NVS, RTC | FR-01, FR-02, FR-05, FR-06, FR-18, FR-19, FR-20, FR-26; NFR-04, NFR-05 |
+| 2. AGU legacy RF over HC-12 | FR-13, FR-14, FR-15, FR-16, FR-17; NFR-03 |
+| 3. Pump–valve interlock + hardwired safety | FR-07, FR-08, FR-09, FR-10, FR-11, FR-12; NFR-02 |
+| 4. Fault handling | FR-09, FR-10; NFR-06, NFR-08 |
+| 5. Flutter app | FR-03, FR-04, FR-21, FR-24, FR-25 |
+| 6. Backend/cloud | FR-22, FR-23; NFR-01, NFR-08 |
+| 7. OTA, watchdogs, manual override, local auth | FR-27, FR-28, FR-29; NFR-06, NFR-07 |
+| 8. Test evidence | All FR/NFR via docs/test-plans/; NFR-03 |
+
+## 5. Execution handoff
+
+- Execution progress is tracked **per small plan** (one record per sprint/phase from docs/plan.md), NOT in this frozen spec and NOT as a single repo-level file.
+- Each small plan's record follows the execution-progress format: Started (activation time + Execution Agent — Muse orchestrator + native subagents), Reference Plan (path + sprint file), Addition Plan (new requirements from the human developer), and Tracks with Task ID / description / Status / Note tables.
+- This spec is frozen after Approval #1. Status checkboxes, progress notes, and new requirements MUST NOT be written into this file.
+- A change to any IN item requires a written change note in docs/change-notes/ and re-approval. An Addition Plan item is never built on an agent's initiative.
+
+## 6. Approval #1
 
 | Role | Name | Decision | Date |
 |---|---|---|---|
