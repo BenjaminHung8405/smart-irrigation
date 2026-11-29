@@ -84,11 +84,18 @@ merges directly; the checks gate pull-request merges). "Restrict
 deletions" and "Block force pushes" are ON — they were defaults on the
 form, not a separate decision. The bypass list is empty.
 
-Consequence: a pull request into `main` cannot merge while a check is
-red. Direct pushes to `main` are NOT gated by the ruleset, so "CI fails
-means no merge" for direct pushes is still a rule the orchestrator
-enforces by hand (verification-gates.md Gate 5). If the repo adopts a
-PR-only flow later, turn on "Require a pull request" in this ruleset.
+Consequence (verified 2026-11-29): the ruleset gates direct pushes too, not
+only pull-request merges. A push to `main` is declined unless the pushed
+SHA already has all three checks green — proven when a direct push of
+commit `4ce7a7b` was rejected ("push declined due to repository rule
+violations") and the same SHA pushed fine after going green on a branch
+(run #7). So the workflow for every change is: push to a branch, wait for
+CI green on that SHA, then push the same SHA to `main`. The bypass list is
+empty, so the rule applies to everyone, including the owner/admin.
+"CI fails means no merge" is now enforced by GitHub itself, and the
+orchestrator still checks it by hand before merging (verification-gates.md
+Gate 5). If the repo adopts a PR-only flow later, turn on "Require a pull
+request" in this ruleset.
 
 ## What CI does not cover yet
 
@@ -118,8 +125,13 @@ the Architect sets it.
   total wall time **10s** (instruction-budget 8s, markdown-lint 5s,
   secret-scan 7s), 2026-11-29 20:28 +07.
   <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46267637022>
+- Green run on a branch before the ruleset push: CI #7, commit `4ce7a7b`,
+  **Success**, total wall time **9s** (instruction-budget 7s, markdown-lint
+  4s, secret-scan 6s), 2026-11-29 20:33 +07. This is the run that unlocked
+  the same SHA's push to `main` under the ruleset.
+  <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46268120757>
 - Median CI wall time (criterion 2.5, ai-coworkers inverted-pyramid plan):
-  **12s** across the first 3 verified runs (#1 12s, #2 12s, #6 10s,
+  **11s** across the first 4 verified runs (#1 12s, #2 12s, #6 10s, #7 9s,
   2026-11-29). Runs #3–#5 were intermediate branch pushes; their
   durations were not recorded.
 - Known non-error warnings: both runs show 2 Node.js 20 deprecation
