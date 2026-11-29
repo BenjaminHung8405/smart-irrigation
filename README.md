@@ -70,6 +70,22 @@ docs/
   agu-porting-notes.md        What to reuse from aeroponics-project, what NOT to port
 ```
 
+## Agent instructions
+
+How agents work on this project (Muse orchestrator + ai-coworkers
+model). Every agent reads `AGENTS.md` first.
+
+```text
+AGENTS.md                     Entry point: precedence, golden rules, budgets
+docs/agent-instructions/
+  orchestrator.md             How Muse orchestrates (gates, dispatch, merge)
+  roles/                      ba-discovery, architect, coder, qa, reviewer
+  verification-gates.md       Gates every task passes + trust ladder (L1–L3)
+  instruction-budget.md       Scope C 2500 / scope D 5000 caps + measured numbers
+scripts/
+  check-instruction-budget.mjs  Measure the instruction budget
+```
+
 ## Status
 
 Step 0 initiation. Target: Dec 2026 or Jan 2027. Budget TBD.
