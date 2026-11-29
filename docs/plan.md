@@ -77,3 +77,34 @@ No date in this file is a commitment until then._
    written re-approval before any work starts on it.
 5. **Debt rule.** Any reuse from aeroponics-project must cite the
    matching line of `docs/agu-porting-notes.md` (reuse or do-NOT-port).
+
+## References
+
+- **ai-coworkers `docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`**
+  (Mac: `/Users/benjaminhung8405/Code/ai-coworkers/docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`).
+  Rules followed by this plan: **spec-freeze approval gates** — three
+  mandatory human approvals (#1 spec freeze, #2 this plan, #3 release;
+  §1 phases do not start before the previous Definition of Done);
+  **Anthropic Explore→Plan→Code→Commit** — phases run P1 discovery →
+  P2 freeze → P3 architecture → P4+ build, in that order, with a fresh
+  review at each gate; **modular-monolith default** — the gateway
+  firmware is one codebase/deployment, modules per bounded context
+  (scheduler, FSM, RF host, MQTT, telemetry) with cross-module access
+  only via public interfaces; a service is extracted only on measured
+  pressure, via Strangler Fig; **responsible-engineer rule** (SpaceX
+  lesson) — whoever merges owns the next verification run (§5 rule 1:
+  every task's QA file cites the doc section and the proving test);
+  **DORA + adoption metrics** — tracked from M4 (bench end-to-end) and
+  M5 (field pilot): deployment frequency, lead time, change-failure
+  rate, time-to-restore, and adoption (the round actually used by the
+  farmer for its intended purpose).
+- **ai-coworkers `docs/references/project-initiation-2026.md`** (Mac:
+  `/Users/benjaminhung8405/Code/ai-coworkers/docs/references/project-initiation-2026.md`).
+  Evidence base for the rules above (DORA 2025, Anthropic Claude Code
+  Best Practices, GitHub Blog 6 Nov 2026, PMBOK 8th ed., SpaceX
+  responsible-engineer case, 11 May 2021 interview).
+- **MitelAI irrigation proposal (1 scanned page, PDF).** Source of the
+  charter targets this plan schedules toward (~20% pump-time saving,
+  payback < 3 years, Dec 2026 / Jan 2027). (Exact filename held in the
+  orchestrator workspace; not repeated here — this repo carries no
+  deployment proper names.)

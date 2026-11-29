@@ -90,3 +90,25 @@ ADR/SRS requirement must be re-opened, not silently patched.
   node (see `docs/test-plans/rf-blackbox-test-plan.md`).
 - Field RF range test through canopy with the pump running.
 - Spec freeze approval #1 (Ben) — see `docs/spec-freeze.md`.
+
+## References
+
+- **ai-coworkers `docs/references/project-initiation-2026.md`** (research
+  synthesis, 2026-11-29; Mac:
+  `/Users/benjaminhung8405/Code/ai-coworkers/docs/references/project-initiation-2026.md`).
+  Rule followed: the bottleneck moved upstream (deciding what is worth
+  building, shaping, verifiable spec) and downstream (review, testing,
+  rollback) — so this memo does the upstream work first: As-Is vs To-Be,
+  business rules, named sponsor with one decider per decision, outcome
+  targets (charter success criteria), and top-5 risks, before any design.
+  Role sequence followed: Sponsor → BA → Architect.
+- **ai-coworkers `docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`**
+  (Mac: `/Users/benjaminhung8405/Code/ai-coworkers/docs/decisions/ADR-0012-project-initiation-ai-assisted-defaults.md`).
+  Rules followed: Step 0 Initiation (outcome-first charter, DACI,
+  kickoff) — this memo is the Step 1 discovery input that Step 0
+  requires; three mandatory human approvals (#1 spec freeze, #2 plan,
+  #3 release) — this memo feeds Approval #1 via `docs/spec-freeze.md`.
+- **MitelAI irrigation proposal (1 scanned page, PDF).** Source of every
+  As-Is number in §1 and every To-Be target in §2. (Exact filename held
+  in the orchestrator workspace; not repeated here — this repo carries
+  no deployment proper names.)
