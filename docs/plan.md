@@ -82,8 +82,8 @@ No date in this file is a commitment until then._
 
 - **Handbook: "CẨM NANG SENIOR ENGINEER — NGHIÊN CỨU 29/11/2026 —
   PMI · ANTHROPIC · GOOGLE · MICROSOFT · DORA · THOUGHTWORKS"**
-  (research report: *Starting a Software Project from Scratch — Trends
-  & Best Practices 2025–2026*, research date 29 Nov 2026, 263 lines;
+  (research report: _Starting a Software Project from Scratch — Trends
+  & Best Practices 2025–2026_, research date 29 Nov 2026, 263 lines;
   orchestrator workspace:
   `research_notes/starting-software-project-trends-2026-20261129-1133/report.md`;
   web version: artifact slug `bat-dau-du-an-phan-mem`).

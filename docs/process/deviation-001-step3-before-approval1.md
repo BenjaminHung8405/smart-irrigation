@@ -64,9 +64,9 @@ Four-model discussion, roles assigned:
 | Claude | Architect / methodologist | C′ — quarantine architecture, review spec as if it did not exist, trace every ADR claim |
 | Muse | Orchestrator / synthesiser | **B′ — B plus Claude's anti-anchoring controls** |
 
-- Gemini: https://gemini.google.com/app/7cc1ead95eb1d348
-- Claude: https://claude.ai/chat/3e3a9a0b-8a62-4a73-bf18-9b79a6bfe840
-- ChatGPT: https://chatgpt.com/uc/6b0c247e-8180-83ea-8dea-1031b7284507
+- Gemini: <https://gemini.google.com/app/7cc1ead95eb1d348>
+- Claude: <https://claude.ai/chat/3e3a9a0b-8a62-4a73-bf18-9b79a6bfe840>
+- ChatGPT: <https://chatgpt.com/uc/6b0c247e-8180-83ea-8dea-1031b7284507>
 
 **Ben chose B′ on 2026-11-29.** Procedure:
 

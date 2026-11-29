@@ -26,12 +26,13 @@ can re-derive with a different rule. The verdict uses chars / 4 only.
 
 ## Gate
 
-Manual / local — this repo has no CI, so nothing enforces the caps
-automatically. Run before changing a role card, `AGENTS.md`, the
-gates, or the orchestrator card:
+Enforced by CI (`.github/workflows/ci.yml`, job `instruction-budget`)
+on every push and every pull request to `main` — see `docs/ci.md`.
+Run the same check locally before changing a role card, `AGENTS.md`,
+the gates, or the orchestrator card:
 
 ```sh
-node scripts/check-instruction-budget.mjs --cap 2500
+node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000
 ```
 
 If it fails, slim the text in the same change. Never raise a cap
