@@ -130,10 +130,15 @@ the Architect sets it.
   4s, secret-scan 6s), 2026-11-29 20:33 +07. This is the run that unlocked
   the same SHA's push to `main` under the ruleset.
   <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46268120757>
+- Green run on a branch for the correction commit: CI #9, commit `3c99b39`,
+  **Success**, total wall time **8s** (instruction-budget 5s, markdown-lint
+  4s, secret-scan 5s), 2026-11-29 20:35 +07. This run unlocked the same
+  SHA's push to `main` under the ruleset.
+  <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46268277668>
 - Median CI wall time (criterion 2.5, ai-coworkers inverted-pyramid plan):
-  **11s** across the first 4 verified runs (#1 12s, #2 12s, #6 10s, #7 9s,
-  2026-11-29). Runs #3–#5 were intermediate branch pushes; their
-  durations were not recorded.
+  **10s** across the first 5 verified runs (#1 12s, #2 12s, #6 10s, #7 9s,
+  #9 8s, 2026-11-29). Runs #3–#5 and #8 were intermediate branch/main
+  pushes; their durations were not recorded.
 - Known non-error warnings: both runs show 2 Node.js 20 deprecation
   warnings (markdown-lint and secret-scan actions). Not failures; revisit
   when the pinned actions move to a newer Node runtime.
