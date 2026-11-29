@@ -66,6 +66,7 @@ docs/
     rf-blackbox-test-plan.md  RF-01..RF-11 (node behaviour is proven, not assumed)
     pump-safety-bench-test-plan.md  PS-01..PS-10 (hardwired chain first)
   plan.md                     Step 4: phases, milestones, RACI, risks
+  ci.md                       Hosted CI (GitHub Actions): jobs, pins, lint config
   site-survey-checklist.md    Field survey form — fill in before ordering hardware
   agu-porting-notes.md        What to reuse from aeroponics-project, what NOT to port
 ```

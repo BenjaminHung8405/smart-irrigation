@@ -20,8 +20,9 @@
 //            per task, so the cap never applies to this scope.
 //
 // THE CAPS apply to scope C (2500) and scope D (5000) per role.
-// This is a MANUAL / LOCAL gate: this repo has no CI, so nothing
-// enforces it automatically. Run this script before changing a role
+// This is enforced by CI (.github/workflows/ci.yml, job
+// instruction-budget) on every push and pull request to main — see
+// docs/ci.md. Run this script before changing a role
 // card, AGENTS.md, the gates, or the orchestrator card, and keep
 // every role's scope C under 2500 and scope D under 5000 tokens.
 // If it fails, slim the text — do not raise a cap silently (raising

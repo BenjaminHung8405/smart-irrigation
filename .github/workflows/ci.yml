@@ -1,0 +1,68 @@
+# CI for smart-irrigation — PYR-2.2 (ai-coworkers inverted-pyramid plan §6 Phase 2),
+# adapted to this repo. Docs-only repo, no code yet, so the gates are the
+# instruction-budget check, markdown lint, and secret scan
+# (ai-coworkers docs/gates/ci.md: build / lint / type-check / test / coverage
+# do not apply until code lands — add them to this file when they do).
+#
+# Triggers: push on ANY branch + pull requests to main. Push is deliberately
+# not restricted to main: every branch push runs CI so a branch is proven
+# green before merge (PYR-2.2: "on every push + PR"); PRs to main re-run the
+# same checks, and branch protection requires the PR checks. See docs/ci.md.
+#
+# Pins: every action is pinned to a major version, never @latest. The exact
+# versions and why are recorded in docs/ci.md. Bump a pin only with a
+# recorded reason; a bump is itself a CI change and must go green first.
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  instruction-budget:
+    name: instruction-budget
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v6, actions/setup-node v6 — current majors, also used
+      # in the team's other repos (see docs/ci.md).
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      # Scope C cap 2500, scope D cap 5000 (ai-coworkers D6, adopted here).
+      # The script exits non-zero on breach — CI fails, no merge.
+      - name: Instruction budget (scope C <= 2500, scope D <= 5000)
+        run: node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000
+
+  markdown-lint:
+    name: markdown-lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      # DavidAnson/markdownlint-cli2-action v22 — bundles markdownlint-cli2
+      # v0.20.0 / markdownlint v0.40.0. Rules in .markdownlint-cli2.jsonc.
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v22
+
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Full history, so a secret committed earlier is caught too.
+          fetch-depth: 0
+      # gitleaks/gitleaks-action v2 — current major line. Scans the whole
+      # checkout for secrets; any finding fails the job.
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

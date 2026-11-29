@@ -2,7 +2,7 @@
 
 - **Status:** Reference only. Read 2026-11-29. NOT v1 scope — v1 stays deterministic (see §4).
 - **Source:** Google Doc “Phát triển hệ thống TinyML tại biên phát hiện bất thường, đánh giá độ tin cậy và phục hồi dữ liệu cảm biến độ ẩm đất”
-  - Doc URL: https://docs.google.com/document/d/1lDg3WtjujdjlfC7v-M4QBWzIQYJNqdn5nNGmy1CWeFE/edit
+  - Doc URL: <https://docs.google.com/document/d/1lDg3WtjujdjlfC7v-M4QBWzIQYJNqdn5nNGmy1CWeFE/edit>
   - Tab 1 (6 layers): `?tab=t.0` — “Kiến Trúc TinyML & Edge AI Trên Vi Điều Khiển: 6 Tầng Kỹ Thuật Đưa Mô Hình Ra Thực Địa”
   - Tab 2 (dual-loop control): `?tab=t.mm3o8nxhffxj` — “KIẾN TRÚC ĐIỀU KHIỂN PHỨC HỢP TẠI BIÊN: TỐI ƯU TƯƠNG TÁC VẬT LÝ VÀ TRIỂN KHAI TINYML TRÊN ESP32-S3”
   - The source file has 6 further tabs (research plan, thesis plan, appendix, handbook, …) that were NOT read.
