@@ -35,6 +35,41 @@ docs/
   agu-porting-notes.md        What to reuse from aeroponics-project, what NOT to port
 ```
 
+## Documentation (single source of truth)
+
+Agents working on this project must follow these docs; see `docs/plan.md`
+§5 for the working rules (cite the section you follow, evidence over
+assertion, no scope creep).
+
+```text
+docs/
+  charter.md                  Step 0 charter
+  discovery/
+    decision-memo.md          Step 1: As-Is vs To-Be, business rules, assumptions
+    srs.md                    Step 1: numbered functional + non-functional reqs
+    use-cases.md              Step 1: farmer use cases UC-01..UC-07
+    glossary.md               Step 1: one definition per term
+  spec-freeze.md              Step 2: frozen v1 scope (Approval #1 — Ben)
+  architecture/
+    c4.md                     Step 3: C4 Context + Container + Component
+  decisions/
+    ADR-0001-platformio-cpp.md
+    ADR-0002-agu-legacy-rf.md
+    ADR-0003-gateway-architecture.md
+    ADR-0004-mqtt-contract.md
+    ADR-0005-flutter-local-fallback.md
+    ADR-0006-store-and-forward.md
+    ADR-0007-hardwired-pump-safety.md
+    ADR-0008-ota-rollback.md
+  api-contract.md             Step 3: MQTT topics, local HTTP API, fault codes
+  test-plans/
+    rf-blackbox-test-plan.md  RF-01..RF-11 (node behaviour is proven, not assumed)
+    pump-safety-bench-test-plan.md  PS-01..PS-10 (hardwired chain first)
+  plan.md                     Step 4: phases, milestones, RACI, risks
+  site-survey-checklist.md    Field survey form — fill in before ordering hardware
+  agu-porting-notes.md        What to reuse from aeroponics-project, what NOT to port
+```
+
 ## Status
 
 Step 0 initiation. Target: Dec 2026 or Jan 2027. Budget TBD.
