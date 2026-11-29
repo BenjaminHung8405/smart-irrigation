@@ -105,7 +105,7 @@ the Architect sets it.
 - First green run on branch `ci/github-actions`: CI #1, commit `86942cb`,
   **Success**, total wall time **12s** (instruction-budget 7s, markdown-lint
   8s, secret-scan 9s, "No leaks detected"), 2026-11-29 20:13 +07.
-  https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46266360103
+  <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46266360103>
 - Negative demo (seeded failing commit on a throwaway branch, CI red):
   CI #2, commit `16065cc` on branch `ci-negative-demo-2`, **Failure**, total
   wall time **12s**, 2026-11-29 20:24 +07. `instruction-budget` failed in 9s
@@ -113,7 +113,7 @@ the Architect sets it.
   and secret-scan passed. The first push of this commit never reached
   GitHub (collision with concurrent work — see the branch history), so the
   demo was re-pushed to `ci-negative-demo-2` and verified there.
-  https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46267293650
+  <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46267293650>
 - Median CI wall time (criterion 2.5, ai-coworkers inverted-pyramid plan):
   **12s** across the first 2 runs (n = 2 baseline, 2026-11-29).
 - Known non-error warnings: both runs show 2 Node.js 20 deprecation
