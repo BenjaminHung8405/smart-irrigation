@@ -75,20 +75,20 @@ formatting violations were fixed, with no content change:
 
 ## Branch protection
 
-**Not yet set.** The GitHub MCP available to this agent has no
-branch-protection tool, and `gh` is not installed on the Mac, so no API
-call could set it. Until the owner sets it, "CI fails means no merge"
-is a rule the orchestrator enforces by hand (verification-gates.md
-Gate 5). The owner (Ben) sets it in the repo Settings:
+**Set 2026-11-29** — ruleset `main-ci-gate`, Active,
+<https://github.com/BenjaminHung8405/smart-irrigation/settings/rules/28336827>.
+Target: branch `main` only. "Require status checks to pass" is on with
+exactly the three checks: `instruction-budget`, `markdown-lint`,
+`secret-scan`. "Require a pull request before merging" is OFF (this repo
+merges directly; the checks gate pull-request merges). "Restrict
+deletions" and "Block force pushes" are ON — they were defaults on the
+form, not a separate decision. The bypass list is empty.
 
-1. Open the repo Settings, then Branches.
-2. Add a branch ruleset (or a classic branch protection rule) for
-   branch `main`.
-3. Turn on "Require status checks to pass before merging" and select
-   the three checks: `instruction-budget`, `markdown-lint`,
-   `secret-scan`.
-4. Save. Verify by opening a test pull request and confirming merge is
-   blocked while a check is red.
+Consequence: a pull request into `main` cannot merge while a check is
+red. Direct pushes to `main` are NOT gated by the ruleset, so "CI fails
+means no merge" for direct pushes is still a rule the orchestrator
+enforces by hand (verification-gates.md Gate 5). If the repo adopts a
+PR-only flow later, turn on "Require a pull request" in this ruleset.
 
 ## What CI does not cover yet
 
@@ -114,8 +114,14 @@ the Architect sets it.
   GitHub (collision with concurrent work — see the branch history), so the
   demo was re-pushed to `ci-negative-demo-2` and verified there.
   <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46267293650>
+- First green run on `main`: CI #6, merge commit `3e9f957`, **Success**,
+  total wall time **10s** (instruction-budget 8s, markdown-lint 5s,
+  secret-scan 7s), 2026-11-29 20:28 +07.
+  <https://github.com/BenjaminHung8405/smart-irrigation/actions/runs/46267637022>
 - Median CI wall time (criterion 2.5, ai-coworkers inverted-pyramid plan):
-  **12s** across the first 2 runs (n = 2 baseline, 2026-11-29).
+  **12s** across the first 3 verified runs (#1 12s, #2 12s, #6 10s,
+  2026-11-29). Runs #3–#5 were intermediate branch pushes; their
+  durations were not recorded.
 - Known non-error warnings: both runs show 2 Node.js 20 deprecation
   warnings (markdown-lint and secret-scan actions). Not failures; revisit
   when the pinned actions move to a newer Node runtime.
