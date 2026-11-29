@@ -14,7 +14,13 @@ box over HC-12 433 MHz RF.
 ## Decision
 
 The gateway implements **AGU legacy SCI** (`AguLegacyCodec` +
-`AguLegacyRfHost` pattern) over HC-12 433 MHz UART:
+`AguLegacyRfHost` pattern) over HC-12 433 MHz UART.
+
+**Backbone: HC-12 433 MHz retained** (decided 2026-11-29 by Ben). LoRa
+and RS485 Modbus RTU were considered and NOT chosen — both would require
+replacing node RF hardware (LoRa) or trenching cable (RS485), while HC-12
+reuses the existing AGU nodes. A field range test through canopy with the
+pump running is still required before trusting coverage.
 
 ```text
 [Length][Opcode][Params...][CRC_LO][CRC_HI]   CRC = CRC16-Modbus over

@@ -62,11 +62,17 @@ Payback target: under 3 years from labour + electricity saved.
 | 4 | RF range untested through wet canopy at real 100–150 m with pump/VFD running | TBD |
 | 5 | Dec 2026 / Jan 2027 deadline is tight with budget still unknown | MitelAI |
 
+## Decided
+
+- **RF backbone: HC-12 433 MHz retained** (decided 2026-11-29 by Ben).
+  LoRa and RS485 Modbus RTU were considered and NOT chosen — both would
+  require replacing node RF hardware (LoRa) or trenching cable (RS485),
+  while HC-12 reuses the existing AGU nodes. A field range test through
+  canopy with the pump running is still required before trusting coverage.
+
 ## Open questions
 
 - Valve make/model, voltage, normally-open vs normally-closed?
 - Pump: direct start, soft-starter, or VFD (make/model)?
 - Rain / pressure / soil-moisture sensors: already present or to buy?
-- Backbone for 20 valves: HC-12 433 MHz (as in aeroponics), LoRa, or RS485
-  Modbus RTU?
 - Budget?
